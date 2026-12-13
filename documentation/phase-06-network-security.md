@@ -1,204 +1,186 @@
-# Phase 06 – Network Security and Access Controls
+# Phase 6 – Load Balancing and Firewall Architecture
 
-## 1. Overview
+## 1. Objective
 
-This phase focuses on implementing and documenting network security, identity-based access, and application security controls for the Azure SecureCloud project.
+Design and implement a secure network architecture for the Azure SecureCloud Zero-Trust project.
 
-The objective is to reduce unnecessary exposure, protect Azure Storage resources, and ensure that administrative and application access follows least-privilege principles.
+This phase focuses on:
 
-## 2. Infrastructure Components
+- Network security and traffic filtering.
+- Azure Network Security Groups (NSGs).
+- Azure Load Balancer architecture.
+- Azure Firewall architecture.
+- Secure application access.
+- Network traffic validation and security testing.
 
-| Component | Configuration |
+## 2. Existing Azure Infrastructure
+
+| Component | Resource |
 |---|---|
-| Virtual Machine | vm-securecloud-linux01 |
-| Operating System | Ubuntu 22.04 LTS |
-| Virtual Machine Resource Group | rg-securecloud-vm |
-| Storage Account | scsecureclouddata01 |
-| Blob Container | app-data |
-| Application | SecureCloud Flask Portal |
+| Subscription | Azure Projects |
+| Foundation Resource Group | rg-securecloud-dev |
+| VM Resource Group | rg-securecloud-vm |
+| Foundation VNet | vnet-securecloud-dev |
+| VM VNet | vm-securecloud-linux01-vnet |
+| Linux VM | vm-securecloud-linux01 |
+| VM Size | Standard_B2ats_v2 |
+| VM Operating System | Ubuntu 22.04 LTS |
+| VM Private IP | 10.1.1.4 |
+| VM Network Security Group | vm-securecloud-linux01-nsg |
 | Application Port | 5000 |
-| Identity | System-assigned Managed Identity |
-| Administrative Access | SSH through Tailscale |
+| Application Service | Flask with Gunicorn |
 
 ## 3. Network Security Configuration
 
-### 3.1 Network Security Group
+### Network Security Groups
 
-Reviewed the Network Security Group associated with the VM network interface.
+The existing VM NSG is associated with the VM network interface.
 
-Inbound security controls:
+Inbound security configuration:
 
-- No custom inbound SSH rule allowing public Internet access.
-- Default inbound rules retained.
-- No public application port 5000 exposure configured.
+- AllowVnetInBound – Priority 65000.
+- AllowAzureLoadBalancerInBound – Priority 65001.
+- DenyAllInBound – Priority 65500.
 
-Outbound security controls:
+Outbound security configuration:
 
 - AllowVnetOutBound – Priority 65000.
 - AllowInternetOutBound – Priority 65001.
 - DenyAllOutBound – Priority 65500.
 
-The VM currently permits outbound Internet connectivity for required application and infrastructure operations.
+No custom public SSH inbound rule has been configured.
 
-### 3.2 Private Administrative Access
+### Secure VM Administration
 
-The Linux VM does not have a public IP address.
+- VM has no public IP address.
+- SSH access is performed through Tailscale.
+- Application traffic is accessed through an SSH local tunnel.
+- Port 5000 is not exposed publicly.
 
-Administrative SSH access is performed through Tailscale.
+### Application Binding
 
-The Flask application is configured to listen on:
+The Flask/Gunicorn application listens on:
 
-`127.0.0.1:5000`
+127.0.0.1:5000
 
-An SSH local port-forwarding tunnel is used to access the application through the administrator's local browser.
+This restricts direct application access to the VM's local network interface.
 
-This avoids exposing the application port directly to public networks.
+## 4. Azure Firewall Architecture
 
-## 4. Microsoft Entra ID Authentication
+Azure Firewall is a planned enhancement and has not yet been deployed.
 
-Implemented Microsoft Entra ID authentication for the SecureCloud web application.
+Proposed responsibilities:
 
-Configuration includes:
+- Centralized network traffic filtering.
+- Network and application-level traffic policies.
+- Controlled outbound connectivity.
+- Logging and monitoring of network traffic.
+- Protection of workloads through centralized security policies.
 
-- Microsoft Entra application registration.
-- Single-tenant authentication.
-- Web redirect URI configuration.
-- MSAL confidential client authentication.
-- Application session management.
-- Login and logout functionality.
+Deployment will be evaluated against the project's budget before provisioning.
 
-The application uses environment variables to load its authentication configuration.
+## 5. Azure Load Balancer Architecture
 
-Client secrets are not stored directly in application source code.
+Azure Load Balancer is a planned enhancement and has not yet been deployed.
 
-## 5. Managed Identity and Azure RBAC
+Proposed architecture:
 
-Enabled the System-assigned Managed Identity on:
+- Azure Load Balancer frontend IP.
+- Backend pool containing two or more application VM instances.
+- Health probe to monitor application availability.
+- Load-balancing rule to distribute incoming application traffic.
+- Network Security Group rules to restrict backend access.
 
-`vm-securecloud-linux01`
+The existing project currently has one running VM. A second backend instance will be required for a practical multi-server load-balancing demonstration.
 
-Assigned the following Azure role:
+## 6. Proposed Network Architecture
 
-**Storage Blob Data Contributor**
+```text
+                  Administrator
+                       |
+                       |
+                 Tailscale VPN
+                       |
+                       |
+              Private Azure VM
+              vm-securecloud-linux01
+                       |
+                 NSG Protection
+                       |
+                 Flask Application
+                  127.0.0.1:5000
+                       |
+                 Managed Identity
+                       |
+                Azure Blob Storage
+```
 
-Assignment scope:
+Future architecture:
 
-`scsecureclouddata01 / app-data`
+```text
+                 Application Users
+                        |
+                        |
+                Azure Load Balancer
+                        |
+                 Backend Pool
+                  /         \
+                 /           \
+          Application VM1  Application VM2
+                 \           /
+                  \         /
+                Network Security
+                       |
+                Azure Firewall
+              (Planned Deployment)
+```
 
-This follows the principle of least privilege by limiting the application's storage permissions to the required container.
+The future architecture is a design proposal, not a currently deployed configuration.
 
-The application authenticates to Azure Blob Storage using Managed Identity instead of storage account access keys.
+## 7. Security Validation
 
-## 6. Azure Storage Security
+The following checks have been completed:
 
-Storage account: `scsecureclouddata01`
-
-Container: `app-data`
-
-Security configuration:
-
-| Security Control | Configuration |
+| Validation | Result |
 |---|---|
-| Anonymous Blob Access | Disabled |
-| Secure Transfer | Enabled |
-| Minimum TLS Version | TLS 1.2 |
-| Blob Container Access | Private |
-| Authentication | Managed Identity |
-| Authorization | Azure RBAC |
-| Soft Delete | 7 days |
-| Public Network Access | Enabled from all networks |
-| Private Endpoint | Not configured |
-
-### Network Security Improvement
-
-Public network access is currently enabled from all networks.
-
-A Private Endpoint and associated private DNS configuration have not yet been implemented.
-
-Restricting storage network access is identified as a future security enhancement.
-
-## 7. Application Environment Security
-
-Application environment configuration is maintained in:
-
-`/etc/securecloud.env`
-
-Verified file ownership and permissions:
-
-- Owner: root
-- Group: root
-- Permissions: 600
-
-The systemd service loads the environment variables through an EnvironmentFile configuration.
-
-The application runs under the dedicated Linux account:
-
-`appoperator`
-
-## 8. Application Deployment and Testing
-
-The SecureCloud Flask application is deployed as a systemd-managed Gunicorn service.
-
-Service name:
-
-`securecloud.service`
-
-Application binding:
-
-`127.0.0.1:5000`
-
-The following operations were successfully tested:
-
-| Test | Result |
-|---|---|
-| Microsoft Entra ID login | Successful |
+| Azure VM has no public IP | Successful |
+| No custom public SSH inbound rule | Confirmed |
+| SSH through Tailscale | Successful |
+| Application bound to localhost | Confirmed |
 | Application health endpoint | Successful |
-| Managed Identity authentication | Successful |
-| Azure Blob Storage connection | Successful |
-| List Blob files | Successful |
-| Upload text file | Successful |
-| Download text file | Successful |
-| Downloaded content verification | Successful |
+| Entra ID authentication | Successful |
+| Managed Identity storage connection | Successful |
+| Blob upload | Successful |
+| Blob listing | Successful |
+| Blob download | Successful |
 
-Test files:
+## 8. Current Deployment Status
 
-- securecloud-test.txt
-- webapp-test.txt
-- phase6-test.txt
+| Component | Status |
+|---|---|
+| Network Security Groups | Implemented |
+| Private VM administration | Implemented |
+| Tailscale access | Implemented |
+| Application network restriction | Implemented |
+| Azure Load Balancer | Planned |
+| Azure Firewall | Planned |
+| Multi-VM backend pool | Planned |
+| Load-balancing health probe | Planned |
 
-The uploaded test file was downloaded successfully and its contents were verified.
+## 9. Future Improvements
 
-## 9. Security Principles Demonstrated
+- Deploy a second application VM when budget permits.
+- Configure Azure Load Balancer and backend health probes.
+- Evaluate Azure Firewall deployment and associated costs.
+- Consider Azure Private Endpoint for Storage.
+- Review storage public network access restrictions.
+- Integrate Azure Monitor and Network Watcher for network visibility.
+- Perform load-balancing and firewall traffic validation.
 
-This phase demonstrates the following cloud security principles:
+## 10. Conclusion
 
-1. Identity-based authentication.
-2. Least-privilege access using Azure RBAC.
-3. Managed Identity instead of stored storage credentials.
-4. Private application binding.
-5. Restricted administrative access.
-6. Disabled anonymous Blob access.
-7. Secure transport using HTTPS/TLS for Azure Storage.
-8. Protected application environment configuration.
+Phase 6 establishes the existing network security controls and documents the target architecture for load balancing and centralized firewall protection.
 
-## 10. Future Security Enhancements
+The current application is secured through private VM access, NSG controls, localhost application binding, Entra ID authentication, and Managed Identity.
 
-The following improvements are planned:
-
-- Configure Azure Private Endpoint for Blob Storage.
-- Configure private DNS resolution.
-- Restrict storage public network access after private connectivity is validated.
-- Implement CSRF protection in the Flask application.
-- Add application security headers.
-- Improve application logging and monitoring.
-- Review and restrict unnecessary outbound network traffic.
-
-## 11. Phase 06 Outcome
-
-The SecureCloud application successfully authenticates users through Microsoft Entra ID and accesses Azure Blob Storage through the VM's System-assigned Managed Identity.
-
-File listing, upload, and download operations were successfully validated.
-
-Network access and storage security configurations were reviewed, with additional hardening improvements documented for future implementation.
-
-**Phase 06 status: Core implementation and application validation completed; additional security hardening remains planned.**
+Azure Load Balancer and Azure Firewall remain planned enhancements pending infrastructure and budget decisions.
