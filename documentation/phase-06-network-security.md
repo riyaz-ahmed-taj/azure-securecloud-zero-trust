@@ -184,3 +184,33 @@ Phase 6 establishes the existing network security controls and documents the tar
 The current application is secured through private VM access, NSG controls, localhost application binding, Entra ID authentication, and Managed Identity.
 
 Azure Load Balancer and Azure Firewall remain planned enhancements pending infrastructure and budget decisions.
+## 11. Proposed Azure Load Balancer and Firewall Architecture
+
+### Architecture Overview
+
+The proposed architecture introduces an Azure Standard Load Balancer, multiple application VM instances, backend health probes, Network Security Groups, and centralized Azure Firewall protection.
+
+The design separates application traffic distribution, network security, administration, and data access.
+
+### Traffic Flow
+
+1. Application users connect to the Azure Load Balancer frontend.
+2. The Load Balancer distributes TCP traffic across healthy backend VM instances.
+3. Health probes monitor application availability.
+4. NSGs restrict backend access to approved traffic.
+5. Application VMs use Managed Identity to access Azure Blob Storage.
+6. Administrators access the VMs through Tailscale rather than exposing SSH publicly.
+7. Azure Firewall is proposed for centralized outbound traffic filtering.
+
+### Important Implementation Considerations
+
+- The existing application currently listens on 127.0.0.1:5000.
+- A future load-balancer deployment requires the application to listen on an appropriate private network interface.
+- Backend NSG rules must allow the required load-balancer and health-probe traffic.
+- The current project has one running VM; a second backend VM is required for multi-instance testing.
+- Azure Firewall and Load Balancer deployment will be subject to budget approval.
+- The existing VNets are separate. Hub-and-spoke connectivity and routing must be designed before introducing centralized firewall routing.
+
+### Deployment Status
+
+This section describes the target architecture. The Azure Load Balancer, Azure Firewall, and additional backend VM have not yet been deployed.
