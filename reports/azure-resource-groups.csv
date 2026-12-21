@@ -1,0 +1,5 @@
+﻿"ResourceGroupName","Location","Project","Environment","Owner"
+"rg-securecloud-dev","centralindia","SecureCloud","Development","Portfolio"
+"NetworkWatcherRG","centralindia",,,
+"rg-securecloud-vm","centralindia","SecureCloud","Development","Portfolio"
+"rg-securecloud-iac-lab","centralindia","SecureCloud","Development","Portfolio"

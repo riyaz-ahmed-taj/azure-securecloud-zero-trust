@@ -1,0 +1,6 @@
+﻿"Component","Name","Status"
+"Resource Group","rg-securecloud-dev","PASS"
+"Resource Group","rg-securecloud-vm","PASS"
+"Resource Group","rg-securecloud-iac-lab","PASS"
+"Virtual Machine","vm-securecloud-linux01","PASS"
+"Storage Account","scsecureclouddata01","PASS"

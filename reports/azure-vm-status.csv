@@ -1,0 +1,2 @@
+﻿"VMName","ResourceGroup","Location","VMSize","PowerState"
+"vm-securecloud-linux01","rg-securecloud-vm","centralindia","Standard_B2ats_v2","VM stopped (deallocated)"

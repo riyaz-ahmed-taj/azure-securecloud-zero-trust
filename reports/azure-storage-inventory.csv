@@ -1,0 +1,2 @@
+﻿"StorageAccountName","ResourceGroupName","Location","StorageAccountKind","SkuName","EnableHttpsTrafficOnly","MinimumTlsVersion"
+"scsecureclouddata01","rg-securecloud-dev","centralindia",,,"True","TLS1_2"
