@@ -1,3 +1,4 @@
+
 targetScope = 'subscription'
 
 @description('Name of the SecureCloud infrastructure resource group')
@@ -20,5 +21,15 @@ resource secureCloudResourceGroup 'Microsoft.Resources/resourceGroups@2022-09-01
   }
 }
 
+module network './network.bicep' = {
+  name: 'secureCloudNetworkDeployment'
+  scope: secureCloudResourceGroup
+  params: {
+    location: location
+  }
+}
+
 output resourceGroupId string = secureCloudResourceGroup.id
-output resourceGroupLocation string = secureCloudResourceGroup.location
+output virtualNetworkId string = network.outputs.virtualNetworkId
+output networkSecurityGroupId string = network.outputs.networkSecurityGroupId
+output virtualNetworkAddressSpace string = network.outputs.virtualNetworkAddressSpace
