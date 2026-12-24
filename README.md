@@ -1,221 +1,225 @@
 # SecureCloud – Zero-Trust Azure Infrastructure
 
-A hands-on Azure cloud infrastructure and security portfolio project demonstrating secure network architecture, identity-based access control, managed identities, Azure Storage integration, Linux administration, and application-level role-based access control.
-
-## Project Overview
-
-SecureCloud demonstrates how to design, deploy, secure, and validate a cloud-hosted application using Microsoft Azure services and security principles.
-
-The project focuses on:
-
-- Identity-centric security using Microsoft Entra ID.
-- Least-privilege access through application roles.
-- Managed Identity for Azure service authentication.
-- Network segmentation and traffic control.
-- Azure Firewall and Load Balancer configuration.
-- Linux-based application hosting.
-- Infrastructure documentation and deployment validation.
-
-**Project status:** Core implementation completed. Documentation and portfolio finalization in progress.
-
-## Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Cloud platform | Microsoft Azure |
-| Identity | Microsoft Entra ID |
-| Compute | Azure Virtual Machines, Ubuntu Linux |
-| Networking | Virtual Network, Subnets, NSG, UDR |
-| Network security | Azure Firewall Basic |
-| Load balancing | Azure Standard Internal Load Balancer |
-| Storage | Azure Blob Storage |
-| Identity integration | Managed Identity |
-| Application | Python, Flask, Gunicorn |
-| Web server | Nginx |
-| Authentication | Microsoft Authentication Library (MSAL) |
-| Security | RBAC, least privilege, network restrictions |
-| Scripting | PowerShell, Bash |
-| Infrastructure as Code | Azure Bicep (under development) |
-| Version control | Git and GitHub |
-
-## Architecture Overview
-
-The project consists of two main implementation areas.
-
-### 1. SecureCloud Application Environment
-
-- Ubuntu Linux virtual machine.
-- Python Flask application hosted using Gunicorn.
-- Microsoft Entra ID authentication.
-- Admin and Viewer application roles.
-- Azure Blob Storage integration using Managed Identity.
-- Secure application configuration and environment variables.
-- External access through Tailscale Funnel.
-
-### 2. Azure Network Security Lab
-
-- Dedicated Azure Virtual Network.
-- Separate firewall and backend subnets.
-- Azure Firewall Basic.
-- Internal Standard Load Balancer.
-- Network Security Group rules.
-- User-defined route directing backend default traffic through Azure Firewall.
-- DNAT for controlled inbound HTTP access.
-
-The network security lab was deployed and tested separately. Its temporary resources were removed after validation to minimize Azure costs.
-
-## Security Implementation
-
-### Microsoft Entra ID Authentication
-
-Configured an application registration named `SC-WebApp-Identity`.
-
-Implemented:
-
-- Microsoft Entra ID sign-in.
-- MSAL authentication flow.
-- Redirect URI configuration.
-- External guest-user access testing.
-- Application role assignment.
-
-### Application Role-Based Access Control
-
-Implemented two application roles:
-
-| Role | Permissions |
-|---|---|
-| SecureCloud.Admin | View files, download files, upload files, and access authorized diagnostics |
-| SecureCloud.Viewer | View and download files |
-
-Validation included:
-
-- Admin access to authorized functions.
-- Viewer access to permitted functions.
-- Viewer upload restriction.
-- Server-side authorization checks.
-- HTTP 403 response for unauthorized operations.
-
-### Managed Identity
-
-Configured Azure Managed Identity for application-to-storage authentication.
-
-The application accesses Azure Blob Storage without embedding storage account credentials in application code.
-
-### Network Security
-
-Implemented:
-
-- Network segmentation.
-- NSG inbound restrictions.
-- Firewall DNAT.
-- Source public IP restriction.
-- Internal load balancing.
-- Firewall-routed outbound traffic.
-
-## Implementation Documentation
-
-Detailed implementation documents are maintained in the `docs/` directory and project root.
-
-| Document | Description |
-|---|---|
-| `docs/linux-vm-deployment.md` | Linux VM deployment |
-| `docs/entra-app-registration.md` | Entra ID application registration |
-| `docs/managed-identity.md` | Managed Identity configuration |
-| `docs/phase-06-azure-firewall-load-balancer.md` | Firewall, Load Balancer and network routing |
-| `phase-09-application-rbac.md` | Application-level RBAC implementation |
-
-## Validation Evidence
-
-The `reports/` directory contains sanitized CSV reports:
-
-- `azure-resource-groups.csv`
-- `azure-resource-inventory.csv`
-- `azure-storage-inventory.csv`
-- `azure-vm-status.csv`
-- `deployment-validation.csv`
-
-These reports provide supporting evidence of Azure resource organization, inventory, VM status, storage configuration, and deployment validation.
-
-## Phase 6 – Network Validation Results
-
-| Test | Result |
-|---|---|
-| Backend Nginx service | Successful |
-| Internal Load Balancer inbound path | Validated through DNAT |
-| Firewall DNAT | HTTP 200 OK |
-| Approved Ubuntu repository HTTPS | HTTP 200 OK |
-| Unapproved HTTPS destination | Inconclusive; diagnostic logs not configured |
-
-### Architecture Limitations
-
-- The load balancer test used one backend VM; high availability was not demonstrated.
-- Inbound application testing used HTTP rather than HTTPS.
-- Outbound deny behavior was not conclusively verified using firewall logs.
-- Firewall diagnostic logging was skipped to minimize cost.
-- DNAT source IP restriction requires updating when the client public IP changes.
-
-## Repository Structure
-
-```text
-azure-securecloud-zero-trust/
-│
-├── docs/
-│   ├── entra-app-registration.md
-│   ├── linux-vm-deployment.md
-│   ├── managed-identity.md
-│   └── phase-06-azure-firewall-load-balancer.md
-│
-├── reports/
-│   ├── azure-resource-groups.csv
-│   ├── azure-resource-inventory.csv
-│   ├── azure-storage-inventory.csv
-│   ├── azure-vm-status.csv
-│   └── deployment-validation.csv
-│
-├── bicep/
-│   └── main.json
-│
-├── phase-09-application-rbac.md
-└── README.md
-```
-
-## Learning Outcomes
-
-This project demonstrates practical experience with:
-
-- Azure infrastructure administration.
-- Linux VM deployment and troubleshooting.
-- Microsoft Entra ID authentication.
-- Managed Identity and Azure Storage.
-- Application-level RBAC.
-- Azure networking and firewall configuration.
-- Internal load balancing.
-- PowerShell and Bash administration.
-- Security validation and technical documentation.
-- Git-based project management.
-
-## Future Improvements
-
-Potential enhancements include:
-
-- Complete and validate reusable Bicep deployment templates.
-- Integrate Azure Monitor and Log Analytics.
-- Configure HTTPS with a trusted certificate.
-- Expand the backend pool to demonstrate high availability.
-- Add automated deployment and validation workflows.
-- Implement additional security monitoring and alerting.
-
-## Cost Management
-
-Temporary network lab resources were deleted after Phase 6 testing to avoid ongoing firewall and VM charges.
-
-The main application environment is managed separately. Resources should be started only when required for testing and demonstration.
-
-## Disclaimer
-
-This is a personal technical portfolio and learning project. Resource names, architecture, and implementation details are provided for educational and demonstration purposes.
+**A hands-on Microsoft Azure portfolio project demonstrating cloud infrastructure administration, identity security, networking, monitoring, governance, and Infrastructure as Code.**
 
 ---
 
-**Project:** SecureCloud – Zero-Trust Azure Infrastructure  
-**Repository:** [azure-securecloud-zero-trust](https://github.com/riyaz-ahmed-taj/azure-securecloud-zero-trust)
+## 1. Project Overview
+
+SecureCloud is a practical Azure infrastructure project designed around Microsoft Zero Trust security principles.
+
+The project demonstrates how to build and administer a cloud environment using Microsoft Azure services, secure application access, implement identity-based permissions, monitor infrastructure activities, and automate deployments.
+
+It combines practical Azure implementation with PowerShell administration, Bicep templates, security controls, technical documentation, and troubleshooting.
+
+**Primary objectives:**
+- Build and manage Azure infrastructure.
+- Implement identity and access management.
+- Apply least-privilege access and Zero Trust principles.
+- Secure application access to Azure Storage.
+- Configure cloud monitoring and logging.
+- Implement Azure governance and policy controls.
+- Automate infrastructure deployment using Bicep.
+- Document implementation procedures and troubleshooting.
+
+## 2. Architecture Overview
+
+The consolidated architecture illustrates the major services and security controls covered by this project.
+
+> **Architecture diagram:** See the [SecureCloud Master Guide](docs/SECURECLOUD-ZERO-TRUST-MASTER-GUIDE.md) for the consolidated architecture and phase-wise architecture diagrams.
+
+The architecture covers:
+
+- Microsoft Entra ID for identity and authentication.
+- Azure RBAC and application roles for authorization.
+- Azure Virtual Network, subnets and Network Security Groups.
+- Azure Linux Virtual Machine hosting the application.
+- Azure Storage Blob with Managed Identity integration.
+- Azure Key Vault for secret management.
+- Azure Monitor and Log Analytics for monitoring.
+- Azure Policy for governance.
+- Bicep and PowerShell for infrastructure administration.
+
+**Note:** This is a consolidated logical architecture of the project. It does not mean all components are currently deployed and running together.
+
+## 3. Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Cloud Platform | Microsoft Azure |
+| Identity | Microsoft Entra ID |
+| Compute | Azure Virtual Machines, Ubuntu Linux |
+| Networking | VNet, Subnets, NSG, Load Balancer, Azure Firewall |
+| Storage | Azure Storage, Blob Storage |
+| Security | Azure RBAC, Managed Identity, Key Vault |
+| Application | Python, Flask, Gunicorn |
+| Monitoring | Azure Monitor, Log Analytics, KQL |
+| Governance | Azure Policy, Activity Logs |
+| Infrastructure as Code | Bicep |
+| Administration | PowerShell, Azure PowerShell |
+| Version Control | Git, GitHub |
+| Secure Connectivity | Tailscale |
+
+## 4. Project Implementation Phases
+
+The original project consists of eight phases.
+
+| Phase | Implementation Area | Status |
+|---|---|---|
+| 01 | Azure Foundation and Governance | Implemented; additional controls documented |
+| 02 | Microsoft Entra ID and Identity Management | Completed |
+| 03 | Azure Linux VM and Networking | Completed |
+| 04 | Azure Storage and Managed Identity | Completed |
+| 05 | Web Application Development and Deployment | Completed |
+| 06 | Azure Load Balancer and Firewall Architecture | Tested; lab resources deleted |
+| 07 | Windows 11 Azure Administration | Read-only exercises completed |
+| 08 | Bicep, PowerShell, GitHub and Documentation | Completed |
+
+### Additional Security Enhancements
+
+The following enhancements extend the original eight-phase roadmap:
+
+**Application-Level RBAC**
+- Microsoft Entra ID application registration.
+- SecureCloud.Admin and SecureCloud.Viewer application roles.
+- Role-based application authorization.
+- External guest user access testing.
+- Upload permissions restricted to administrators.
+
+**Azure Key Vault**
+- Azure Key Vault deployment.
+- Azure RBAC permission model.
+- Secret creation and management.
+- Diagnostic settings and Log Analytics integration.
+- Audit event investigation using KQL.
+
+Refer to the individual technical guides for implementation details.
+
+## 5. Repository Structure
+
+The repository is organized into dedicated folders for infrastructure, automation, application development, documentation, and project evidence.
+
+| Folder / File | Purpose |
+|---|---|
+| `application/` | Application source code and related files |
+| `architecture/` | Architecture diagrams and design references |
+| `infrastructure/` | Infrastructure deployment organization, including Azure CLI, PowerShell and Bicep folders |
+| `bicep/` | Bicep templates and generated ARM JSON |
+| `scripts/` | PowerShell automation and administration scripts |
+| `docs/` | Detailed project documentation and configuration guides |
+| `documentation/` | Supporting project documentation, where applicable |
+| `cost-management/` | Cost-management references and documentation |
+| `security/` | Security-related project materials |
+| `reports/` | Azure inventory and validation reports |
+| `screenshots/` | Implementation evidence and screenshots |
+| `README.md` | Project overview and navigation |
+| `.gitkeep` | Placeholder files used to preserve empty folders in Git |
+
+*Folder contents may evolve as the project is expanded. Refer to the repository for the current file structure.*
+
+## 6. Security and Zero Trust Principles
+
+The project demonstrates the following security practices:
+
+- **Verify explicitly:** Use Microsoft Entra ID for identity authentication.
+- **Least privilege:** Assign only the permissions required for a task.
+- **Identity-based access:** Use Managed Identity for application access to Azure Storage.
+- **Application authorization:** Enforce Admin and Viewer roles.
+- **Data protection:** Use Azure Storage access controls and Key Vault for secret management.
+- **Network security:** Organize workloads into subnets and apply NSG controls.
+- **Governance:** Enforce required resource tagging through Azure Policy.
+- **Monitoring:** Collect Azure activity and diagnostic logs in Log Analytics.
+
+## 7. Monitoring and Governance
+
+The project includes practical monitoring and governance exercises using:
+
+- Azure Monitor and Log Analytics workspace.
+- Subscription Activity Log diagnostic settings.
+- Storage diagnostic settings.
+- Key Vault diagnostic settings.
+- Kusto Query Language (KQL) saved queries.
+- Azure Policy assignments.
+- Failed administrative operation alert.
+- Azure resource inventory and validation reports.
+
+Some notification and cost-governance configurations are documented as future operational steps rather than enabled services.
+
+## 8. Infrastructure as Code and Automation
+
+Bicep templates were used to deploy Azure infrastructure.
+
+**Key implementation areas:**
+- Resource group deployment.
+- Virtual Network creation.
+- Subnet configuration.
+- Network Security Group deployment.
+- Subnet and NSG association.
+- Deployment validation using Azure tools.
+
+PowerShell was used for Azure authentication, subscription context selection, resource inventory, and read-only infrastructure administration.
+
+Explore the [`bicep/`](bicep/) and [`scripts/`](scripts/) directories for the available implementation files.
+
+## 9. Documentation and Troubleshooting
+
+The complete technical reference is available here:
+
+**[Open the SecureCloud Zero-Trust Master Guide](docs/SECURECLOUD-ZERO-TRUST-MASTER-GUIDE.md)**
+
+It includes:
+- Consolidated project architecture.
+- Phase-wise architecture diagrams.
+- Component descriptions and responsibilities.
+- Step-by-step configuration procedures.
+- Security implementation details.
+- Troubleshooting records from practical exercises.
+- Validation procedures.
+- Implementation status and improvement recommendations.
+
+Additional technical documents are available in the [`docs/`](docs/) directory.
+
+## 10. Implementation Status and Cost Awareness
+
+The project was implemented with an emphasis on practical learning and cost control.
+
+- Some temporary lab resources were deleted after successful testing.
+- The Phase 6 Firewall and Load Balancer lab was tested and its resource group subsequently deleted.
+- The primary Linux VM was deallocated to reduce compute costs.
+- Some advanced governance and notification configurations remain documented rather than enabled.
+- The consolidated architecture represents the overall project design, not a claim that all resources are continuously running.
+
+Refer to the master guide for detailed implementation status and deferred activities.
+
+## 11. Skills Demonstrated
+
+- Azure Infrastructure Administration
+- Microsoft Entra ID and Identity Management
+- Windows and Linux Administration
+- Azure Networking and Security
+- Azure Storage and Managed Identity
+- Application-Level Role-Based Access Control
+- Azure Key Vault and Secret Management
+- Azure Monitor and Log Analytics
+- KQL and Troubleshooting
+- Azure Policy and Governance
+- PowerShell Administration
+- Bicep Infrastructure as Code
+- Git and GitHub Documentation
+
+## 12. Project Author
+
+**Riyaz Taj**
+
+Azure Infrastructure | Windows Administration | Cloud Security | Infrastructure Automation
+
+GitHub: [riyaz-ahmed-taj](https://github.com/riyaz-ahmed-taj)
+
+---
+
+**Project:** SecureCloud – Zero-Trust Azure Infrastructure
+
+**Platform:** Microsoft Azure
+
+**Purpose:** Practical cloud infrastructure, security, administration and automation portfolio.
+
