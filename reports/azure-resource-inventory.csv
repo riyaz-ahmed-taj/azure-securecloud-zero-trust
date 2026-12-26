@@ -1,13 +1,15 @@
-"Name","ResourceType","ResourceGroupName","Location"
-"vnet-securecloud-dev","Microsoft.Network/virtualNetworks","rg-securecloud-dev","centralindia"
-"NetworkWatcher_centralindia","Microsoft.Network/networkWatchers","NetworkWatcherRG","centralindia"
-"nsg-web-dev","Microsoft.Network/networkSecurityGroups","rg-securecloud-dev","centralindia"
-"nsg-management-dev","Microsoft.Network/networkSecurityGroups","rg-securecloud-dev","centralindia"
-"uai-securecloud-dev","Microsoft.ManagedIdentity/userAssignedIdentities","rg-securecloud-dev","centralindia"
-"vm-securecloud-linux01_key","Microsoft.Compute/sshPublicKeys","rg-securecloud-vm","centralindia"
-"vm-securecloud-linux01-vnet","Microsoft.Network/virtualNetworks","rg-securecloud-vm","centralindia"
-"vm-securecloud-linux01-nsg","Microsoft.Network/networkSecurityGroups","rg-securecloud-vm","centralindia"
-"vm-securecloud-linux015","Microsoft.Network/networkInterfaces","rg-securecloud-vm","centralindia"
-"vm-securecloud-linux01","Microsoft.Compute/virtualMachines","rg-securecloud-vm","centralindia"
-"vm-securecloud-linux01_disk1_fb9bd7a8ed5b4517b35cacfadab9deec","Microsoft.Compute/disks","RG-SECURECLOUD-VM","centralindia"
-"scsecureclouddata01","Microsoft.Storage/storageAccounts","rg-securecloud-dev","centralindia"
+Name,ResourceType,ResourceGroupName,Location,ResourceId,CleanupStatus
+NetworkWatcher_centralindia,Microsoft.Network/networkWatchers,NetworkWatcherRG,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/NetworkWatcherRG/providers/Microsoft.Network/networkWatchers/NetworkWatcher_centralindia,Retained - Azure managed resource
+nsg-management-dev,Microsoft.Network/networkSecurityGroups,rg-securecloud-dev,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-management-dev,Deleted - Resource group removed
+nsg-web-dev,Microsoft.Network/networkSecurityGroups,rg-securecloud-dev,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-web-dev,Deleted - Resource group removed
+scsecureclouddata01,Microsoft.Storage/storageAccounts,rg-securecloud-dev,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-dev/providers/Microsoft.Storage/storageAccounts/scsecureclouddata01,Deleted - Resource group removed
+uai-securecloud-dev,Microsoft.ManagedIdentity/userAssignedIdentities,rg-securecloud-dev,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/uai-securecloud-dev,Deleted - Resource group removed
+vnet-securecloud-dev,Microsoft.Network/virtualNetworks,rg-securecloud-dev,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-dev/providers/Microsoft.Network/virtualNetworks/vnet-securecloud-dev,Deleted - Resource group removed
+nsg-securecloud-app,Microsoft.Network/networkSecurityGroups,rg-securecloud-iac-lab,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-iac-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-securecloud-app,Deleted - Resource group removed
+vnet-securecloud-iac,Microsoft.Network/virtualNetworks,rg-securecloud-iac-lab,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-iac-lab/providers/Microsoft.Network/virtualNetworks/vnet-securecloud-iac,Deleted - Resource group removed
+vm-securecloud-linux01,Microsoft.Compute/virtualMachines,rg-securecloud-vm,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-vm/providers/Microsoft.Compute/virtualMachines/vm-securecloud-linux01,Deleted - Resource group removed
+vm-securecloud-linux01_disk1_fb9bd7a8ed5b4517b35cacfadab9deec,Microsoft.Compute/disks,RG-SECURECLOUD-VM,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/RG-SECURECLOUD-VM/providers/Microsoft.Compute/disks/vm-securecloud-linux01_disk1_fb9bd7a8ed5b4517b35cacfadab9deec,Deleted - Resource group removed
+vm-securecloud-linux01_key,Microsoft.Compute/sshPublicKeys,rg-securecloud-vm,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-vm/providers/Microsoft.Compute/sshPublicKeys/vm-securecloud-linux01_key,Deleted - Resource group removed
+vm-securecloud-linux015,Microsoft.Network/networkInterfaces,rg-securecloud-vm,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-vm/providers/Microsoft.Network/networkInterfaces/vm-securecloud-linux015,Deleted - Resource group removed
+vm-securecloud-linux01-nsg,Microsoft.Network/networkSecurityGroups,rg-securecloud-vm,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-vm/providers/Microsoft.Network/networkSecurityGroups/vm-securecloud-linux01-nsg,Deleted - Resource group removed
+vm-securecloud-linux01-vnet,Microsoft.Network/virtualNetworks,rg-securecloud-vm,centralindia,/subscriptions/9418d09c-1472-4714-814c-7c237208d2f8/resourceGroups/rg-securecloud-vm/providers/Microsoft.Network/virtualNetworks/vm-securecloud-linux01-vnet,Deleted - Resource group removed
